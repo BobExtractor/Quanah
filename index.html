@@ -2494,5 +2494,42 @@ loadLocal(); render(); if(FILE_API) fileLoad(); else { initAccount(); linkStart(
   d.showModal();
 })();
 </script>
+<style>
+#visits{display:inline-flex;gap:6px;align-items:center;margin-left:10px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+#visits[hidden]{display:none}
+#visits i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+#visits.live i{background:var(--good)}
+</style>
+<script>
+// Visit counter (free service: abacus.jasoncameron.dev). Counts once a day per browser, only on the published site.
+(() => {
+  if(location.hostname !== 'bobextractor.github.io') return;
+  const API = 'https://abacus.jasoncameron.dev', ID = 'bobextractor.github.io/quanah-visits', KEY = 'quanah.visit';
+  const el = document.createElement('span'); el.id = 'visits'; el.hidden = true; el.title = 'Counted once a day per browser';
+  document.querySelector('.foot').append(el);
+  const show = v => { if(!Number.isFinite(v) || v < 0) return; el.innerHTML = '<i aria-hidden="true"></i>' + v.toLocaleString('en-US') + (v===1 ? ' visit' : ' visits'); el.hidden = false; };
+  let es = null, fails = 0;
+  function live(on){
+    if(!on){ if(es){ es.close(); es = null; } el.classList.remove('live'); return; }
+    if(es || fails > 3 || !window.EventSource) return;
+    es = new EventSource(API + '/stream/' + ID);
+    es.onmessage = e => { try{ show(JSON.parse(e.data).value); el.classList.add('live'); fails = 0; }catch(err){} };
+    es.onerror = () => { el.classList.remove('live'); if(++fails > 3){ es.close(); es = null; } };
+  }
+  (async () => {
+    const day = new Date().toISOString().slice(0,10);
+    let seen = false; try{ seen = localStorage.getItem(KEY) === day; }catch(e){}
+    try{
+      const r = await fetch(API + (seen ? '/get/' : '/hit/') + ID, {referrerPolicy:'no-referrer', credentials:'omit'});
+      if(!r.ok) return;
+      const d = await r.json();
+      if(!seen) try{ localStorage.setItem(KEY, day); }catch(e){}
+      show(d.value);
+    }catch(e){ return; }
+    live(!document.hidden);
+    document.addEventListener('visibilitychange', () => live(!document.hidden));
+  })();
+})();
+</script>
 </body>
 </html>
