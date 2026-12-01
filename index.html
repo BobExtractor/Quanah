@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Quanahbrasil</title>
+<title>Quanah</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -460,7 +460,7 @@ img.gimg{height:22px;width:auto;vertical-align:middle}
   <header class="headrow">
     <div>
       <div class="credit">EU build courtesy of Shapaz · Quanah World</div>
-      <h1>Quanahbrasil</h1>
+      <h1>Quanah</h1>
       <p>EU Build, jewels, Missions, quests, Battlesim and maps for Quanah World. Icons and numbers come from the game client (Base.wz).</p>
     </div>
     <span class="syncbox"><span class="sync" id="sync">Saved in this browser</span><button class="ghost" id="go-backup" data-act="gobackup">Data & backup</button></span>
@@ -925,7 +925,7 @@ async function initAccount(){
 // ---------- linked .json on this PC (GitHub Pages / file://): File System Access API, Chrome and Edge only ----------
 const LINK_OK = !FILE_API && typeof window.showSaveFilePicker==='function' && window.top===window;
 const LINK_KEY = KEY+'.link';
-const LINK_TYPES = [{description:'Quanahbrasil data', accept:{'application/json':['.json']}}];
+const LINK_TYPES = [{description:'Quanah data', accept:{'application/json':['.json']}}];
 let link = null, linkTimer = null, linkBusy = false, linkAgain = false; // link = {handle, st:'on'|'ask'|'conflict'}
 const linkMeta = () => { try{ return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; }catch(e){ return {}; } };
 function setLinkMeta(m){ try{ localStorage.setItem(LINK_KEY, JSON.stringify(m)); }catch(e){} }
@@ -989,7 +989,7 @@ function linkTake(raw, f){
 async function linkPick(open){
   let h;
   try{
-    h = open ? (await showOpenFilePicker({types:LINK_TYPES}))[0] : await showSaveFilePicker({types:LINK_TYPES, suggestedName:'quanahbrasil-data.json'});
+    h = open ? (await showOpenFilePicker({types:LINK_TYPES}))[0] : await showSaveFilePicker({types:LINK_TYPES, suggestedName:'quanah-data.json'});
     if(open && await h.requestPermission({mode:'readwrite'})!=='granted'){ setSync('No permission to write to that file.'); return; }
   }catch(e){ return; }
   link = {handle:h, st:'on'}; setLinkMeta({dirty:!state.example});
@@ -2388,7 +2388,7 @@ document.addEventListener('click', e=>{
   else if(act==='bkdl'){
     const blob=new Blob([JSON.stringify(ser(),null,1)],{type:'application/json'}); const a=document.createElement('a');
     const d=new Date(), pad=n=>String(n).padStart(2,'0');
-    a.href=URL.createObjectURL(blob); a.download=`quanahbrasil-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
+    a.href=URL.createObjectURL(blob); a.download=`quanah-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     document.getElementById('bk-msg').textContent='Backup downloaded.'; return;
   }
@@ -2465,6 +2465,34 @@ document.addEventListener('input', e=>{
 window.addEventListener('hashchange', ()=>{ render(); window.scrollTo({top:0}); });
 
 loadLocal(); render(); if(FILE_API) fileLoad(); else { initAccount(); linkStart(); }
+</script>
+<style>
+#welcome{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--fg);font:15px/1.55 var(--body);box-sizing:border-box}
+#welcome::backdrop{background:rgba(6,9,16,.68)}
+#welcome h2{margin:0 0 10px;font:700 21px/1.25 var(--display);text-wrap:balance}
+#welcome p{margin:0 0 12px}
+#welcome a{color:var(--accent);overflow-wrap:anywhere}
+#welcome form{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+#welcome label{display:flex;gap:8px;align-items:center;cursor:pointer}
+#welcome .primary{min-width:96px;min-height:40px;cursor:pointer}
+</style>
+<dialog id="welcome" aria-labelledby="welcome-t">
+  <h2 id="welcome-t">Welcome, and thank you!</h2>
+  <p>Thank you to everyone who put time and effort into finding, testing and sharing the sources and data about Quanah World. This page would not exist without you.</p>
+  <p>This site is based on the <b>3L Set Solver</b> at <a href="https://freehtmlhost.com/eu-build/" target="_blank" rel="noopener">freehtmlhost.com/eu-build</a>. Full credit for the original goes to its creator. EU build courtesy of <b>Shapaz</b>.</p>
+  <p>Suggestions and bug reports: <a href="mailto:extractwithbob@gmail.com">extractwithbob@gmail.com</a></p>
+  <form method="dialog">
+    <label><input type="checkbox" id="welcome-off"> Don’t show again</label>
+    <button class="primary" autofocus>OK</button>
+  </form>
+</dialog>
+<script>
+(() => {
+  const KEY = 'quanah.welcome', d = document.getElementById('welcome');
+  try{ if(localStorage.getItem(KEY)==='off') return; }catch(e){}
+  d.addEventListener('close', () => { if(document.getElementById('welcome-off').checked) try{ localStorage.setItem(KEY,'off'); }catch(e){} });
+  d.showModal();
+})();
 </script>
 </body>
 </html>

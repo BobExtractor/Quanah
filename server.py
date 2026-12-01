@@ -1,10 +1,10 @@
-"""Quanahbrasil - local server.
+"""Quanah - local server.
 
 Serves index.html at http://127.0.0.1:8765/ and keeps the data in
 eu-build-data.json (same folder). Any browser on this PC that opens that
 address reads and writes the same file. Only accepts connections from this PC.
 
-Usage: python server.py   (or double-click "Open Quanahbrasil.bat")
+Usage: python server.py   (or double-click "Open Quanah.bat")
 """
 import datetime
 import json
@@ -174,12 +174,12 @@ def main():
         httpd = ThreadingHTTPServer(('127.0.0.1', PORT), Handler)
     except OSError:
         if already_running():
-            print('Quanahbrasil is already running. Opening the browser...')
+            print('Quanah is already running. Opening the browser...')
             webbrowser.open(URL)
             return
         print(f'Port {PORT} is in use by another program.')
         sys.exit(1)
-    print('Quanahbrasil running at', URL)
+    print('Quanah running at', URL)
     print('Data saved in', DATA)
     print('You can open this address in any browser on this PC.')
     print('Close this window (or Ctrl+C) to stop.')

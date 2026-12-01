@@ -1,5 +1,5 @@
 @echo off
-title Quanahbrasil
+title Quanah
 cd /d "%~dp0"
 python server.py
 if errorlevel 1 (
